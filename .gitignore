@@ -1,0 +1,26 @@
+﻿# Logs groÃŸ halten wir klein
+logs/*.old
+logs/*.gz
+*.tmp
+*.bak
+# Optional: OHLCV-Archive auslassen
+data/ohlcv_archive/
+# Secrets & lokale Configs
+.env
+.env.*
+*.env
+# Secrets & lokale Configs
+.env
+.env.*
+*.env
+# Secrets & lokale Configs
+.env
+.env.*
+*.env
+# Secrets & lokale Configs
+.env
+.env.*
+*.env
+.env
+.env.*
+*.env

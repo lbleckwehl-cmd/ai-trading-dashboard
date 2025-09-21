@@ -1,0 +1,70 @@
+[
+  {
+    "ts": 1758283200.0,
+    "decision": "reject",
+    "reason": "sharpe",
+    "old": {
+      "sharpe": 0.8,
+      "max_dd": 0.03,
+      "profit_factor": 1.2
+    },
+    "new": {
+      "sharpe": 0.85,
+      "max_dd": 0.035,
+      "profit_factor": 1.15
+    }
+  },
+  {
+    "ts": 1758369600.0,
+    "decision": "promote",
+    "reason": "ok",
+    "old": {
+      "sharpe": 0.82,
+      "max_dd": 0.028,
+      "profit_factor": 1.22
+    },
+    "new": {
+      "sharpe": 0.98,
+      "max_dd": 0.029,
+      "profit_factor": 1.35
+    }
+  },
+  {
+    "ts": 1758486152.2604997,
+    "decision": "reject",
+    "reason": "sharpe",
+    "old": {
+      "pnl": 0.4365,
+      "sharpe": 0.32530156338784166,
+      "max_dd": 2.0960999999988417,
+      "hit_rate": 0.6,
+      "profit_factor": 1.363537935068262
+    },
+    "new": {
+      "pnl": 0.0,
+      "sharpe": 0.0,
+      "max_dd": 0.0,
+      "hit_rate": 0.0,
+      "profit_factor": 0.0
+    }
+  },
+  {
+    "ts": 1758487595.20015,
+    "decision": "reject",
+    "reason": "sharpe",
+    "old": {
+      "pnl": 0.4365,
+      "sharpe": 0.32530156338784166,
+      "max_dd": 2.0960999999988417,
+      "hit_rate": 0.6,
+      "profit_factor": 1.363537935068262
+    },
+    "new": {
+      "pnl": 0.0,
+      "sharpe": 0.0,
+      "max_dd": 0.0,
+      "hit_rate": 0.0,
+      "profit_factor": 0.0
+    }
+  }
+]

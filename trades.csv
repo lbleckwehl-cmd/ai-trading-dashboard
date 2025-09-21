@@ -1,0 +1,9 @@
+timestamp,paper,allow_trading,executed,symbol,side,price,amount,notional_usd,order_id,message
+2025-09-21T19:04:44.850146+00:00,True,True,Error,SOL/USD:USD,sell,237.36000000,0.02106500,4.99998840,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:05:41.651598+00:00,True,True,Error,SOL/USD:USD,sell,237.36000000,0.02106500,4.99998840,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:06:37.851192+00:00,True,True,Error,ETH/USD:USD,sell,4493.50000000,0.00111300,5.00126550,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:06:39.052204+00:00,True,True,Error,SOL/USD:USD,sell,237.36000000,0.02106500,4.99998840,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:07:35.866230+00:00,True,True,Error,SOL/USD:USD,sell,237.36000000,0.02106500,4.99998840,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:08:32.665782+00:00,True,True,Error,SOL/USD:USD,sell,237.61000000,0.02104300,5.00002723,,"ORDER FAILED: krakenfutures requires ""apiKey"" credential"
+2025-09-21T19:30:20.905266+00:00,True,True,Error,SOL/USD:USD,buy,237.91000000,0.02101600,4.99991656,,"ORDER FAILED: krakenfutures {""result"":""error"",""error"":""authenticationError"",""serverTime"":""2025-09-21T19:30:20.552Z""}"
+2025-09-21T19:42:51.267267+00:00,False,False,False,ETH/USD:USD,sell,4488.50000000,0.00111400,5.00018900,,DRY-RUN: would place sell market order amount 0.001114 (notional≈$5.00)

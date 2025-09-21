@@ -1,0 +1,63 @@
+{
+  "proposals": [
+    {
+      "proposal": "Schnellerer Entry, gleicher Drawdown",
+      "param_diff": {
+        "EMA_FAST": 6,
+        "EMA_SLOW": 18
+      },
+      "params": {
+        "EMA_FAST": 6,
+        "EMA_SLOW": 18,
+        "STOP_ATR_MULT": 1.6,
+        "TAKE_PROFIT_RR": 2.0,
+        "COOLDOWN_BARS": 0
+      },
+      "rationale": "Zu wenige Einstiege bei Seitw\u00e4rtsphasen",
+      "expected_risk": "unver\u00e4ndert",
+      "expected_return": "+",
+      "safety_checks": [
+        "Caps bleiben unver\u00e4ndert",
+        "Max Trades/h unver\u00e4ndert"
+      ]
+    },
+    {
+      "proposal": "Cooldown erh\u00f6hen zur Reduktion von Overtrading",
+      "param_diff": {
+        "COOLDOWN_BARS": 1
+      },
+      "params": {
+        "EMA_FAST": 5,
+        "EMA_SLOW": 18,
+        "STOP_ATR_MULT": 1.6,
+        "TAKE_PROFIT_RR": 2.0,
+        "COOLDOWN_BARS": 1
+      },
+      "rationale": "Viele kleine Verlusttrades an trendlosen Tagen",
+      "expected_risk": "-",
+      "expected_return": "+/-",
+      "safety_checks": [
+        "Caps bleiben unver\u00e4ndert"
+      ]
+    },
+    {
+      "proposal": "Stop leicht weiter, um Whipsaws zu reduzieren",
+      "param_diff": {
+        "STOP_ATR_MULT": 1.8
+      },
+      "params": {
+        "EMA_FAST": 5,
+        "EMA_SLOW": 18,
+        "STOP_ATR_MULT": 1.8,
+        "TAKE_PROFIT_RR": 2.0,
+        "COOLDOWN_BARS": 0
+      },
+      "rationale": "Viele knappe Stopouts kurz vor Trendfortsetzung",
+      "expected_risk": "+/-",
+      "expected_return": "+",
+      "safety_checks": [
+        "Caps bleiben unver\u00e4ndert"
+      ]
+    }
+  ]
+}

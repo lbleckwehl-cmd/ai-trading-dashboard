@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Bot Dashboard (Online)</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>AI Trading Bot — Online Dashboard</h1>
+    <p>Status, Performance, Vorschläge und Audits</p>
+  </header>
+
+  <section class="card" style="margin:16px;">
+    <h3>Prozessstatus</h3>
+    <div class="process-steps" id="process">
+      <div class="step" data-key="baseline"><span>1</span><label>Baseline</label></div>
+      <div class="step" data-key="proposals"><span>2</span><label>Vorschläge</label></div>
+      <div class="step" data-key="shadow"><span>3</span><label>Shadow</label></div>
+      <div class="step" data-key="canary"><span>4</span><label>Canary → Promotion</label></div>
+    </div>
+    <p id="statusNote" class="muted"></p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>KPIs (letzte Tage)</h3>
+      <canvas id="kpiChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Proposals (KI)</h3>
+      <ul id="proposals"></ul>
+    </div>
+    <div class="card">
+      <h3>Audits</h3>
+      <ul id="audits"></ul>
+    </div>
+  </section>
+
+  <section class="card" style="margin:16px;">
+    <h3>Trades (heute)</h3>
+    <table id="tradesTable">
+      <thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>PNL</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+<script>
+async function fetchJSON(url){ const r = await fetch(url); return await r.json(); }
+
+function fmt(x){ return typeof x === "number" ? x.toFixed(4) : x; }
+
+function setStep(activeKey){
+  document.querySelectorAll('.process-steps .step').forEach(el => el.classList.remove('active'));
+  const el = document.querySelector(`.process-steps .step[data-key="${activeKey}"]`);
+  if (el) el.classList.add('active');
+  const map = {
+    baseline: "Sammle Baseline Trades und Kennzahlen",
+    proposals: "KI Vorschläge liegen vor. Starte jetzt einen Shadow Run im Paper Modus",
+    shadow: "Shadow Trades werden mit Baseline verglichen. Bei Erfolg startet der Canary",
+    canary: "Canary aktiv oder Promotion bereit. Prüfe Audits für Details"
+  };
+  document.getElementById('statusNote').textContent = map[activeKey] || "";
+}
+
+async function loadStatus(){
+  const data = await fetchJSON("/api/status");
+  const state = data.state || "baseline";
+  setStep(state);
+}
+
+async function loadMetrics(){
+  const data = await fetchJSON("/api/metrics");
+  const items = data.items || [];
+  const labels = items.map(i => i.date);
+  const pnl = items.map(i => i.pnl);
+  const sharpe = items.map(i => i.sharpe);
+  const dd = items.map(i => i.max_dd);
+
+  const ctx = document.getElementById("kpiChart").getContext("2d");
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {label: "PNL", data: pnl},
+        {label: "Sharpe", data: sharpe},
+        {label: "Max DD", data: dd}
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom' } },
+      scales: { x: { display: true }, y: { display: true } }
+    }
+  });
+}
+
+async function loadProposals(){
+  const data = await fetchJSON("/api/proposals");
+  const list = document.getElementById("proposals");
+  (data.proposals || []).forEach(p => {
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${p.proposal}</b><br><code>${JSON.stringify(p.param_diff)}</code><br><small>${p.rationale}</small>`;
+    list.appendChild(li);
+  });
+}
+
+async function loadAudits(){
+  const data = await fetchJSON("/api/audits");
+  const list = document.getElementById("audits");
+  (data.items || []).slice(-10).reverse().forEach(a => {
+    const li = document.createElement("li");
+    const ts = new Date(a.ts * 1000).toLocaleString();
+    li.innerHTML = `<b>${a.decision.toUpperCase()}</b> (${a.reason}) — <small>${ts}</small>`;
+    list.appendChild(li);
+  });
+}
+
+async function loadTrades(){
+  const data = await fetchJSON("/api/trades");
+  const tbody = document.querySelector("#tradesTable tbody");
+  (data.items || []).slice(-50).reverse().forEach(t => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${t.time}</td><td>${t.symbol||""}</td><td>${t.side||""}</td><td>${fmt(+t.qty||0)}</td><td>${fmt(+t.price||0)}</td><td>${fmt(+t.pnl||0)}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+loadStatus(); loadMetrics(); loadProposals(); loadAudits(); loadTrades();
+setInterval(loadStatus, 5000);
+</script>
+</body>
+</html>

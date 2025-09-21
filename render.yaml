@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-bot-dashboard
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn dashboard.app:app --workers 2 --bind 0.0.0.0:$PORT
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DASH_UPLOAD_TOKEN
+        generateValue: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /

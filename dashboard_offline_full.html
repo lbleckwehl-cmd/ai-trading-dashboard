@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Trading Bot — 100% Offline Dashboard</title>
+  <style>
+    :root{ --bg:#0b0f17; --card:#121826; --text:#e6eef7; --muted:#9fb0c7; }
+    *{ box-sizing: border-box; }
+    body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    header{ padding:20px; border-bottom:1px solid #1f2a3a; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    h1{ margin:0; font-weight:700; font-size:20px; }
+    p{ margin:0; color:var(--muted); }
+    .controls{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+    button{ background:#1b2435; color:#e6eef7; border:1px solid #2b3a55; padding:10px 12px; border-radius:10px; cursor:pointer; }
+    button:hover{ background:#223049; }
+    .cards{ display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:16px; padding:16px; }
+    .card{ background:var(--card); border:1px solid #1c2535; border-radius:16px; padding:16px; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+    table{ width:100%; border-collapse: collapse; }
+    th, td{ padding:8px 10px; border-bottom:1px solid #1c2535; text-align:left; }
+    code{ background:#0f1420; padding:2px 6px; border-radius:6px; }
+    ul{ margin:0; padding-left:18px; }
+    .muted{ color:#9fb0c7; }
+    .process-steps{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+    .process-steps .step{ display:flex; align-items:center; gap:8px; background:#0f1420; border:1px solid #1c2535; padding:10px 12px; border-radius:999px; }
+    .process-steps .step span{ display:inline-flex; width:24px; height:24px; border-radius:999px; align-items:center; justify-content:center; background:#1c2535; color:#e6eef7; font-weight:700; }
+    .process-steps .step.active{ outline:2px solid #2f82ff; box-shadow:0 0 0 4px rgba(47,130,255,.15); }
+    canvas{ width:100%; height:260px; border:1px solid #1c2535; border-radius:12px; background:#0f1420; }
+    .hidden{ display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI Trading Bot — 100% Offline Dashboard</h1>
+    <p>Kein Server und keine Internet-Bibliotheken. Lies direkt deinen <code>data</code>-Ordner.</p>
+  </div>
+  <div class="controls">
+    <button id="pickDirBtn">Ordner auswählen</button>
+    <label for="filesInput" class="button"><button>manuell Dateien wählen</button></label>
+    <input id="filesInput" type="file" class="hidden" multiple accept=".csv,.json">
+  </div>
+</header>
+
+<section class="card" style="margin:16px;">
+  <h3>Prozessstatus</h3>
+  <div class="process-steps" id="process">
+    <div class="step" data-key="baseline"><span>1</span><label>Baseline</label></div>
+    <div class="step" data-key="proposals"><span>2</span><label>Vorschläge</label></div>
+    <div class="step" data-key="shadow"><span>3</span><label>Shadow</label></div>
+    <div class="step" data-key="canary"><span>4</span><label>Canary → Promotion</label></div>
+  </div>
+  <p id="statusNote" class="muted"></p>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h3>KPIs (letzte Tage)</h3>
+    <canvas id="kpiChart"></canvas>
+  </div>
+  <div class="card">
+    <h3>Proposals (KI)</h3>
+    <ul id="proposals"></ul>
+  </div>
+  <div class="card">
+    <h3>Audits</h3>
+    <ul id="audits"></ul>
+  </div>
+</section>
+
+<section class="card" style="margin:16px;">
+  <h3>Trades (heute)</h3>
+  <table id="tradesTable">
+    <thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>PNL</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<script>
+function parseCSV(text){
+  const lines = text.replace(/\r/g,'').split('\n').filter(Boolean);
+  if (!lines.length) return [];
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(line => {
+    const cells = []; let cur='', inQuotes=false;
+    for (let i=0;i<line.length;i++){
+      const ch = line[i];
+      if (ch === '"' ) {
+        if (inQuotes && line[i+1] === '"'){ cur+='"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (ch === ',' && !inQuotes){
+        cells.push(cur); cur='';
+      } else {
+        cur += ch;
+      }
+    }
+    cells.push(cur);
+    const row = {};
+    headers.forEach((h,idx) => row[h] = (cells[idx] || '').trim());
+    return row;
+  });
+}
+
+function drawLineChart(canvas, seriesList, labels){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.clientWidth * devicePixelRatio;
+  const H = canvas.height = canvas.clientHeight * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+  const pad = 32;
+  const w = canvas.clientWidth - pad*2, h = canvas.clientHeight - pad*2;
+
+  let ymin = +Infinity, ymax = -Infinity;
+  seriesList.forEach(s => s.data.forEach(v => { if (Number.isFinite(v)){ ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } }));
+  if (!Number.isFinite(ymin) || !Number.isFinite(ymax)){ ymin = 0; ymax = 1; }
+  if (ymin === ymax){ ymin -= 1; ymax += 1; }
+
+  ctx.strokeStyle = "#233049";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad, pad, w, h);
+
+  ctx.strokeStyle = "#1c2535";
+  ctx.beginPath();
+  for (let i=0;i<=4;i++){
+    const y = pad + i*h/4;
+    ctx.moveTo(pad, y);
+    ctx.lineTo(pad+w, y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = "#9fb0c7";
+  ctx.font = "12px system-ui";
+  for (let i=0;i<=4;i++){
+    const val = ymax - i*(ymax-ymin)/4;
+    const y = pad + i*h/4;
+    ctx.fillText(val.toFixed(2), 4, y+4);
+  }
+
+  const colors = ["#6ea8fe", "#8ce99a", "#ffd43b"];
+  seriesList.forEach((s, idx) => {
+    ctx.beginPath();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = colors[idx % colors.length];
+    s.data.forEach((v, i) => {
+      const x = pad + (i/(Math.max(1, s.data.length-1)))*w;
+      const y = pad + (1 - (v - ymin)/(ymax - ymin)) * h;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = colors[idx % colors.length];
+    ctx.fillRect(pad + idx*110, pad-24, 10, 10);
+    ctx.fillStyle = "#e6eef7";
+    ctx.fillText(s.label, pad + 14 + idx*110, pad-15);
+  });
+}
+
+const state = { files: {} };
+
+function fmtNum(x){
+  const n = Number(x);
+  return Number.isFinite(n) ? n.toFixed(4) : x;
+}
+
+function setStep(activeKey){
+  document.querySelectorAll('.process-steps .step').forEach(el => el.classList.remove('active'));
+  const el = document.querySelector('.process-steps .step[data-key="'+activeKey+'"]');
+  if (el) el.classList.add('active');
+  const map = {
+    baseline: "Sammle Baseline Trades und Kennzahlen",
+    proposals: "KI Vorschläge liegen vor. Starte jetzt einen Shadow Run im Paper Modus",
+    shadow: "Shadow Trades werden mit Baseline verglichen. Bei Erfolg startet der Canary",
+    canary: "Canary aktiv oder Promotion bereit. Prüfe Audits für Details"
+  };
+  document.getElementById('statusNote').textContent = map[activeKey] || "";
+}
+
+function inferStatus(){
+  const has = (name) => !!state.files[name];
+  let s = "baseline";
+  if (has('proposals.json')) s = "proposals";
+  if (has('trades_shadow.csv') || state.files['trades_shadow_*.csv']) s = "shadow";
+  if (has('audits.json')) {
+    try {
+      const audits = JSON.parse(state.files['audits.json']);
+      if (audits.length && audits[audits.length-1].decision === 'promote') s = "canary";
+    } catch(e){}
+  }
+  setStep(s);
+}
+
+function renderKPIs(){
+  const text = state.files['metrics_daily.csv']; if (!text) return;
+  const rows = parseCSV(text);
+  const labels = rows.map(r => r.date);
+  const pnl = rows.map(r => Number(r.pnl||0));
+  const sharpe = rows.map(r => Number(r.sharpe||0));
+  const dd = rows.map(r => Number(r.max_dd||0));
+  const canvas = document.getElementById("kpiChart");
+  drawLineChart(canvas, [
+    {label:"PNL", data:pnl},
+    {label:"Sharpe", data:sharpe},
+    {label:"Max DD", data:dd}
+  ], labels);
+}
+
+function renderProposals(){
+  const text = state.files['proposals.json']; if (!text) return;
+  let data = {}; try { data = JSON.parse(text); } catch(e){ return; }
+  const list = document.getElementById('proposals'); list.innerHTML='';
+  (data.proposals || []).forEach(p => {
+    const li = document.createElement('li');
+    li.innerHTML = '<b>'+(p.proposal||'')+'</b><br><code>'+JSON.stringify(p.param_diff||{})+'</code><br><small>'+(p.rationale||'')+'</small>';
+    list.appendChild(li);
+  });
+}
+
+function renderAudits(){
+  const text = state.files['audits.json']; if (!text) return;
+  let data = []; try { data = JSON.parse(text); } catch(e){ return; }
+  const list = document.getElementById('audits'); list.innerHTML='';
+  data.slice(-10).reverse().forEach(a => {
+    const li = document.createElement('li');
+    const ts = a.ts ? new Date(a.ts*1000).toLocaleString() : '';
+    li.innerHTML = '<b>'+((a.decision||'').toUpperCase())+'</b> ('+(a.reason||'')+') — <small>'+ts+'</small>';
+    list.appendChild(li);
+  });
+}
+
+function renderTrades(){
+  const text = state.files['trades.csv']; if (!text) return;
+  const rows = parseCSV(text).slice(-50).reverse();
+  const tbody = document.querySelector('#tradesTable tbody');
+  tbody.innerHTML='';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+(r.time||'')+'</td><td>'+(r.symbol||'')+'</td><td>'+(r.side||'')+'</td><td>'+fmtNum(r.qty)+'</td><td>'+fmtNum(r.price)+'</td><td>'+fmtNum(r.pnl)+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+async function pickDirectory(){
+  if (!window.showDirectoryPicker){
+    alert("Dein Browser unterstützt die Ordnerauswahl nicht. Nutze den Button 'manuell Dateien wählen'.");
+    return;
+  }
+  const dirHandle = await window.showDirectoryPicker();
+  const expected = ["metrics_daily.csv","trades.csv","proposals.json","audits.json"];
+  for (const name of expected){
+    try{
+      const f = await dirHandle.getFileHandle(name);
+      const file = await f.getFile();
+      state.files[name] = await file.text();
+    }catch(e){}
+  }
+  try{
+    for await (const entry of dirHandle.values()){
+      if (entry.kind === 'file' && /^trades_shadow.*\.csv$/i.test(entry.name)){
+        const file = await entry.getFile();
+        state.files['trades_shadow.csv'] = await file.text();
+        state.files['trades_shadow_*.csv'] = true;
+        break;
+      }
+    }
+  }catch(e){}
+  refreshAll();
+}
+
+function handleFilesInput(ev){
+  const files = ev.target.files;
+  const readers = [];
+  for (const f of files){
+    const reader = new FileReader();
+    readers.push(new Promise(res => {
+      reader.onload = () => { state.files[f.name] = reader.result; res(); };
+      reader.readAsText(f);
+    }));
+  }
+  Promise.all(readers).then(refreshAll);
+}
+
+function refreshAll(){
+  inferStatus();
+  renderKPIs();
+  renderProposals();
+  renderAudits();
+  renderTrades();
+}
+
+document.getElementById('pickDirBtn').addEventListener('click', pickDirectory);
+document.getElementById('filesInput').addEventListener('change', handleFilesInput);
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>{{ title }}</h1>
+    <div id="meta">
+      <span id="health">Status: …</span>
+      <button id="refresh">Neu laden</button>
+    </div>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card">
+        <h2>Net PnL (stündlich)</h2>
+        <canvas id="netChart"></canvas>
+      </div>
+      <div class="card">
+        <h2>Fees vs. Gross (stündlich)</h2>
+        <canvas id="feesChart"></canvas>
+      </div>
+      <div class="card">
+        <h2>Win-Rate (stündlich)</h2>
+        <canvas id="winChart"></canvas>
+      </div>
+      <div class="card">
+        <h2>Profit Factor (stündlich)</h2>
+        <canvas id="pfChart"></canvas>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card wide">
+        <h2>Letzte Trades</h2>
+        <table id="tradesTable">
+          <thead>
+            <tr>
+              <th>Zeit</th><th>Symbol</th><th>Aktion</th><th>Side</th><th>Qty</th><th>Preis</th><th>Fee USD</th><th>Grund</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Auto-Tuner Änderungen</h2>
+        <pre id="tunerLog" class="pre-scroll"></pre>
+      </div>
+      <div class="card">
+        <h2>Aktive Overrides</h2>
+        <pre id="paramsBox" class="pre-scroll"></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <small>© Dashboard – lokal. Aktualisiert alle 30s.</small>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

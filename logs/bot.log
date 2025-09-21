@@ -1,0 +1,259 @@
+﻿2025-09-21 21:03:45.521 | INFO     | __main__:run:127 - [Config] MODE=paper | EXCHANGE=krakenfutures | symbols=['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD'] | timeframe=1m | lookback=400
+2025-09-21 21:03:45.522 | INFO     | __main__:run:128 - [Caps] MAX_NOTIONAL_USD=5.0000 | MAX_LEVERAGE=2.00 | MAX_TRADES_PER_HOUR=5 | COOLDOWN_SECONDS=10
+2025-09-21 21:03:45.522 | INFO     | __main__:run:129 - [Strategy] EMA_FAST=9 EMA_SLOW=21 COOL_DOWN_BARS=2 | ALLOW_TRADING=True
+2025-09-21 21:03:45.526 | INFO     | __main__:make_exchange:51 - [Exchange] PAPER=true -> sandbox_mode enabled for Kraken Futures
+2025-09-21 21:03:46.629 | INFO     | __main__:run:148 - [Symbols] Using: ['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD']
+2025-09-21 21:03:46.838 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=9999
+2025-09-21 21:03:47.459 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4498.40 signal=1 crossed=False bars_since_trade=10000
+2025-09-21 21:03:48.052 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.36 signal=1 crossed=False bars_since_trade=10001
+2025-09-21 21:04:43.295 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10002
+2025-09-21 21:04:43.880 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4493.50 signal=1 crossed=False bars_since_trade=10003
+2025-09-21 21:04:44.477 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.36 signal=-1 crossed=True bars_since_trade=10004
+2025-09-21 21:04:44.849 | ERROR    | __main__:run:222 - [SOL/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:05:40.077 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10004
+2025-09-21 21:05:40.668 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4493.50 signal=1 crossed=False bars_since_trade=10005
+2025-09-21 21:05:41.167 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.36 signal=-1 crossed=True bars_since_trade=10006
+2025-09-21 21:05:41.650 | ERROR    | __main__:run:222 - [SOL/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:06:36.906 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10006
+2025-09-21 21:06:37.415 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4493.50 signal=-1 crossed=True bars_since_trade=10007
+2025-09-21 21:06:37.850 | ERROR    | __main__:run:222 - [ETH/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:06:38.690 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.36 signal=-1 crossed=True bars_since_trade=10007
+2025-09-21 21:06:39.051 | ERROR    | __main__:run:222 - [SOL/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:07:34.313 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10007
+2025-09-21 21:07:34.905 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4487.80 signal=-1 crossed=False bars_since_trade=10008
+2025-09-21 21:07:35.400 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.36 signal=-1 crossed=True bars_since_trade=10009
+2025-09-21 21:07:35.865 | ERROR    | __main__:run:222 - [SOL/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:08:31.108 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10009
+2025-09-21 21:08:31.731 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10010
+2025-09-21 21:08:32.304 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.61 signal=-1 crossed=True bars_since_trade=10011
+2025-09-21 21:08:32.664 | ERROR    | __main__:run:222 - [SOL/USD:USD] ORDER FAILED: krakenfutures requires "apiKey" credential
+2025-09-21 21:09:27.809 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10011
+2025-09-21 21:09:28.478 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10012
+2025-09-21 21:09:29.095 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.41 signal=-1 crossed=False bars_since_trade=10013
+2025-09-21 21:10:24.327 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10014
+2025-09-21 21:10:24.943 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10015
+2025-09-21 21:10:25.508 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.41 signal=-1 crossed=False bars_since_trade=10016
+2025-09-21 21:11:20.758 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10017
+2025-09-21 21:11:21.337 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10018
+2025-09-21 21:11:21.836 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.32 signal=-1 crossed=False bars_since_trade=10019
+2025-09-21 21:12:17.059 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10020
+2025-09-21 21:12:17.686 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10021
+2025-09-21 21:12:18.266 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.32 signal=-1 crossed=False bars_since_trade=10022
+2025-09-21 21:13:13.498 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10023
+2025-09-21 21:13:14.104 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10024
+2025-09-21 21:13:14.687 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.32 signal=-1 crossed=False bars_since_trade=10025
+2025-09-21 21:14:09.918 | INFO     | __main__:run:167 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10026
+2025-09-21 21:14:10.542 | INFO     | __main__:run:167 - [ETH/USD:USD] price=4480.30 signal=-1 crossed=False bars_since_trade=10027
+2025-09-21 21:14:11.124 | INFO     | __main__:run:167 - [SOL/USD:USD] price=237.32 signal=-1 crossed=False bars_since_trade=10028
+2025-09-21 21:14:41.962 | INFO     | __main__:<module>:256 - Stopped by user.
+2025-09-21 21:19:09.972 | WARNING  | __main__:run:153 - ALLOW_TRADING=true aber keine API Keys gefunden â€“ schalte auf DRY-RUN um.
+2025-09-21 21:19:09.972 | INFO     | __main__:run:173 - [Config] MODE=paper | EXCHANGE=krakenfutures | symbols=['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD'] | timeframe=1m | lookback=400
+2025-09-21 21:19:09.973 | INFO     | __main__:run:174 - [Caps] MAX_NOTIONAL_USD=5.0000 | MAX_LEVERAGE=2.00 | MAX_TRADES_PER_HOUR=5 | COOLDOWN_SECONDS=10
+2025-09-21 21:19:09.973 | INFO     | __main__:run:175 - [Strategy] EMA_FAST=9 EMA_SLOW=21 COOL_DOWN_BARS=2 | ALLOW_TRADING=False
+2025-09-21 21:19:09.977 | INFO     | __main__:make_exchange:53 - [Exchange] PAPER=true -> sandbox_mode enabled for Kraken Futures
+2025-09-21 21:19:11.100 | INFO     | __main__:run:194 - [Symbols] Using: ['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD']
+2025-09-21 21:19:11.347 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=9999
+2025-09-21 21:19:11.926 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4481.30 signal=-1 crossed=False bars_since_trade=10000
+2025-09-21 21:19:12.578 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10001
+2025-09-21 21:20:07.819 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10002
+2025-09-21 21:20:08.422 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4481.30 signal=-1 crossed=False bars_since_trade=10003
+2025-09-21 21:20:09.014 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10004
+2025-09-21 21:20:50.207 | INFO     | __main__:<module>:327 - Stopped by user.
+2025-09-21 21:20:54.314 | INFO     | __main__:run:173 - [Config] MODE=paper | EXCHANGE=krakenfutures | symbols=['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD'] | timeframe=1m | lookback=400
+2025-09-21 21:20:54.314 | INFO     | __main__:run:174 - [Caps] MAX_NOTIONAL_USD=5.0000 | MAX_LEVERAGE=2.00 | MAX_TRADES_PER_HOUR=5 | COOLDOWN_SECONDS=10
+2025-09-21 21:20:54.315 | INFO     | __main__:run:175 - [Strategy] EMA_FAST=9 EMA_SLOW=21 COOL_DOWN_BARS=2 | ALLOW_TRADING=True
+2025-09-21 21:20:54.319 | INFO     | __main__:make_exchange:53 - [Exchange] PAPER=true -> sandbox_mode enabled for Kraken Futures
+2025-09-21 21:20:54.923 | INFO     | __main__:run:194 - [Symbols] Using: ['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD']
+2025-09-21 21:20:55.153 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=9999
+2025-09-21 21:20:55.754 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4481.30 signal=-1 crossed=False bars_since_trade=10000
+2025-09-21 21:20:56.333 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10001
+2025-09-21 21:21:51.564 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10002
+2025-09-21 21:21:52.171 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4481.30 signal=-1 crossed=False bars_since_trade=10003
+2025-09-21 21:21:52.757 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10004
+2025-09-21 21:22:48.009 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10005
+2025-09-21 21:22:48.571 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4481.30 signal=-1 crossed=False bars_since_trade=10006
+2025-09-21 21:22:49.202 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10007
+2025-09-21 21:23:44.335 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10008
+2025-09-21 21:23:45.042 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4484.70 signal=-1 crossed=False bars_since_trade=10009
+2025-09-21 21:23:45.641 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10010
+2025-09-21 21:24:40.884 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10011
+2025-09-21 21:24:41.369 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4485.10 signal=-1 crossed=False bars_since_trade=10012
+2025-09-21 21:24:41.959 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10013
+2025-09-21 21:25:37.220 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10014
+2025-09-21 21:25:37.788 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4485.10 signal=-1 crossed=False bars_since_trade=10015
+2025-09-21 21:25:38.283 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10016
+2025-09-21 21:26:33.535 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10017
+2025-09-21 21:26:34.099 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4485.10 signal=-1 crossed=False bars_since_trade=10018
+2025-09-21 21:26:34.735 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10019
+2025-09-21 21:27:30.020 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10020
+2025-09-21 21:27:30.458 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4485.10 signal=-1 crossed=False bars_since_trade=10021
+2025-09-21 21:27:31.171 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10022
+2025-09-21 21:28:26.425 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10023
+2025-09-21 21:28:26.978 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4485.10 signal=-1 crossed=False bars_since_trade=10024
+2025-09-21 21:28:27.502 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10025
+2025-09-21 21:29:22.761 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10026
+2025-09-21 21:29:23.347 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10027
+2025-09-21 21:29:23.952 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.39 signal=-1 crossed=False bars_since_trade=10028
+2025-09-21 21:30:19.233 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10029
+2025-09-21 21:30:19.678 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10030
+2025-09-21 21:30:20.367 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.91 signal=1 crossed=True bars_since_trade=10031
+2025-09-21 21:30:20.904 | ERROR    | __main__:run:268 - [SOL/USD:USD] ORDER FAILED: krakenfutures {"result":"error","error":"authenticationError","serverTime":"2025-09-21T19:30:20.552Z"}
+2025-09-21 21:31:16.170 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10031
+2025-09-21 21:31:16.736 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10032
+2025-09-21 21:31:17.365 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.91 signal=1 crossed=False bars_since_trade=10033
+2025-09-21 21:32:12.634 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10034
+2025-09-21 21:32:13.195 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10035
+2025-09-21 21:32:13.788 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.91 signal=1 crossed=False bars_since_trade=10036
+2025-09-21 21:33:09.039 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10037
+2025-09-21 21:33:09.607 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10038
+2025-09-21 21:33:10.218 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.80 signal=1 crossed=False bars_since_trade=10039
+2025-09-21 21:34:05.440 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10040
+2025-09-21 21:34:06.033 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4490.60 signal=1 crossed=False bars_since_trade=10041
+2025-09-21 21:34:06.640 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.80 signal=1 crossed=False bars_since_trade=10042
+2025-09-21 21:35:01.919 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10043
+2025-09-21 21:35:02.469 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4492.90 signal=1 crossed=False bars_since_trade=10044
+2025-09-21 21:35:03.069 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.79 signal=1 crossed=False bars_since_trade=10045
+2025-09-21 21:35:58.323 | INFO     | __main__:run:213 - [BTC/USD:USD] price=115628.00 signal=1 crossed=False bars_since_trade=10046
+2025-09-21 21:35:58.904 | INFO     | __main__:run:213 - [ETH/USD:USD] price=4491.50 signal=1 crossed=False bars_since_trade=10047
+2025-09-21 21:35:59.483 | INFO     | __main__:run:213 - [SOL/USD:USD] price=237.79 signal=1 crossed=False bars_since_trade=10048
+2025-09-21 21:36:25.577 | INFO     | __main__:<module>:327 - Stopped by user.
+2025-09-21 21:42:48.648 | WARNING  | __main__:run:138 - ALLOW_TRADING=true aber keine API Keys gefunden â€“ schalte auf DRY-RUN um.
+2025-09-21 21:42:49.421 | INFO     | __main__:run:158 - [Config] MODE=live | EXCHANGE=krakenfutures | symbols=['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD'] | timeframe=1m | lookback=400
+2025-09-21 21:42:49.423 | INFO     | __main__:run:159 - [Caps] MAX_NOTIONAL_USD=5.0000 | MAX_LEVERAGE=2.00 | MAX_TRADES_PER_HOUR=5 | COOLDOWN_SECONDS=10
+2025-09-21 21:42:49.424 | INFO     | __main__:run:160 - [Strategy] EMA_FAST=9 EMA_SLOW=21 COOL_DOWN_BARS=2 | ALLOW_TRADING=False
+2025-09-21 21:42:50.571 | INFO     | __main__:run:179 - [Symbols] Using: ['BTC/USD:USD', 'ETH/USD:USD', 'SOL/USD:USD']
+2025-09-21 21:42:50.653 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115554.00 signal=1 crossed=False bars_since_trade=9999
+2025-09-21 21:42:51.265 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4488.50 signal=-1 crossed=True bars_since_trade=10000
+2025-09-21 21:42:51.266 | INFO     | __main__:run:215 - [ETH/USD:USD] DRY-RUN: would place sell market order amount 0.001114 (notionalâ‰ˆ$5.00)
+2025-09-21 21:42:51.916 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.55 signal=-1 crossed=False bars_since_trade=0
+2025-09-21 21:43:47.167 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115547.00 signal=1 crossed=False bars_since_trade=1
+2025-09-21 21:43:47.628 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4488.30 signal=-1 crossed=False bars_since_trade=2
+2025-09-21 21:43:48.212 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.50 signal=-1 crossed=False bars_since_trade=3
+2025-09-21 21:44:43.303 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115555.00 signal=1 crossed=False bars_since_trade=4
+2025-09-21 21:44:43.898 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4488.50 signal=-1 crossed=False bars_since_trade=5
+2025-09-21 21:44:44.565 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.67 signal=-1 crossed=False bars_since_trade=6
+2025-09-21 21:45:39.666 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115555.00 signal=1 crossed=False bars_since_trade=7
+2025-09-21 21:45:40.254 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4490.20 signal=-1 crossed=False bars_since_trade=8
+2025-09-21 21:45:40.853 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.68 signal=-1 crossed=False bars_since_trade=9
+2025-09-21 21:46:35.986 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115554.00 signal=1 crossed=False bars_since_trade=10
+2025-09-21 21:46:36.550 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4490.20 signal=-1 crossed=False bars_since_trade=11
+2025-09-21 21:46:37.141 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.59 signal=-1 crossed=False bars_since_trade=12
+2025-09-21 21:47:32.254 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115556.00 signal=1 crossed=False bars_since_trade=13
+2025-09-21 21:47:32.834 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4489.80 signal=-1 crossed=False bars_since_trade=14
+2025-09-21 21:47:33.532 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.79 signal=-1 crossed=False bars_since_trade=15
+2025-09-21 21:48:28.625 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115566.00 signal=1 crossed=False bars_since_trade=16
+2025-09-21 21:48:29.208 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4492.30 signal=1 crossed=False bars_since_trade=17
+2025-09-21 21:48:29.826 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.91 signal=-1 crossed=False bars_since_trade=18
+2025-09-21 21:49:24.914 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115582.00 signal=1 crossed=False bars_since_trade=19
+2025-09-21 21:49:25.828 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4494.80 signal=1 crossed=False bars_since_trade=20
+2025-09-21 21:49:26.156 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.92 signal=1 crossed=False bars_since_trade=21
+2025-09-21 21:50:21.236 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115582.00 signal=1 crossed=False bars_since_trade=22
+2025-09-21 21:50:21.895 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4492.70 signal=1 crossed=False bars_since_trade=23
+2025-09-21 21:50:22.438 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.83 signal=1 crossed=False bars_since_trade=24
+2025-09-21 21:51:17.535 | INFO     | __main__:run:198 - [BTC/USD:USD] price=115583.00 signal=1 crossed=False bars_since_trade=25
+2025-09-21 21:51:18.119 | INFO     | __main__:run:198 - [ETH/USD:USD] price=4494.10 signal=1 crossed=False bars_since_trade=26
+2025-09-21 21:51:18.723 | INFO     | __main__:run:198 - [SOL/USD:USD] price=237.99 signal=1 crossed=False bars_since_trade=27
+2025-09-21 21:51:20.242 | INFO     | __main__:<module>:312 - Stopped by user.
+2025-09-21 21:52:10.224 | INFO     | __main__:run:77 - [Env] .env loaded from .env (exists=True)
+2025-09-21 21:52:10.225 | INFO     | __main__:run:78 - [Env] API_KEY present: True | API_SECRET present: True
+2025-09-21 21:52:10.231 | INFO     | __main__:make_exchange:44 - [Exchange] PAPER=true -> sandbox_mode enabled
+2025-09-21 21:52:11.285 | INFO     | __main__:run:89 - Loaded 74 markets.
+2025-09-21 21:52:11.487 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115628.0
+2025-09-21 21:52:11.989 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4493.0
+2025-09-21 21:52:12.594 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.39
+2025-09-21 21:53:12.758 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115628.0
+2025-09-21 21:53:13.289 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4493.0
+2025-09-21 21:53:13.988 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.39
+2025-09-21 21:53:51.169 | INFO     | __main__:<module>:110 - Stopped by user.
+2025-09-21 21:53:54.873 | INFO     | __main__:run:77 - [Env] .env loaded from .env (exists=True)
+2025-09-21 21:53:54.874 | INFO     | __main__:run:78 - [Env] API_KEY present: True | API_SECRET present: True
+2025-09-21 21:53:55.869 | INFO     | __main__:run:89 - Loaded 368 markets.
+2025-09-21 21:53:56.015 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115591.0
+2025-09-21 21:53:56.688 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4495.6
+2025-09-21 21:53:57.214 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.99
+2025-09-21 21:54:57.344 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115590.0
+2025-09-21 21:54:57.950 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4496.4
+2025-09-21 21:54:58.550 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.01
+2025-09-21 21:55:58.681 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115583.0
+2025-09-21 21:55:59.286 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4495.3
+2025-09-21 21:55:59.930 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.01
+2025-09-21 21:57:00.097 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115583.0
+2025-09-21 21:57:00.664 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4495.4
+2025-09-21 21:57:01.267 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.01
+2025-09-21 21:58:01.405 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115587.0
+2025-09-21 21:58:02.036 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4496.4
+2025-09-21 21:58:02.599 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.07
+2025-09-21 21:59:02.770 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115592.0
+2025-09-21 21:59:03.421 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4496.5
+2025-09-21 21:59:03.932 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.16
+2025-09-21 22:00:04.084 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115591.0
+2025-09-21 22:00:04.740 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4496.4
+2025-09-21 22:00:05.254 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.17
+2025-09-21 22:01:05.486 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115613.0
+2025-09-21 22:01:06.067 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4496.7
+2025-09-21 22:01:06.603 | INFO     | __main__:run:101 - [SOL/USD:USD] last=238.09
+2025-09-21 22:02:06.739 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115574.0
+2025-09-21 22:02:07.372 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4494.4
+2025-09-21 22:02:07.957 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.83
+2025-09-21 22:03:08.100 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115581.0
+2025-09-21 22:03:08.774 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4495.2
+2025-09-21 22:03:09.308 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.95
+2025-09-21 22:04:09.465 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115545.0
+2025-09-21 22:04:10.060 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4493.3
+2025-09-21 22:04:10.672 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.77
+2025-09-21 22:05:10.858 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115542.0
+2025-09-21 22:05:11.442 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4492.6
+2025-09-21 22:05:12.045 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.79
+2025-09-21 22:06:12.205 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115519.0
+2025-09-21 22:06:12.794 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4490.9
+2025-09-21 22:06:13.385 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.63
+2025-09-21 22:07:13.601 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115512.0
+2025-09-21 22:07:14.140 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4490.2
+2025-09-21 22:07:14.739 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.71
+2025-09-21 22:08:14.938 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115498.0
+2025-09-21 22:08:15.573 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4488.7
+2025-09-21 22:08:16.105 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.58
+2025-09-21 22:09:16.264 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115470.0
+2025-09-21 22:09:16.852 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4486.8
+2025-09-21 22:09:17.492 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.5
+2025-09-21 22:10:17.672 | INFO     | __main__:run:101 - [BTC/USD:USD] last=115470.0
+2025-09-21 22:10:18.245 | INFO     | __main__:run:101 - [ETH/USD:USD] last=4487.1
+2025-09-21 22:10:18.835 | INFO     | __main__:run:101 - [SOL/USD:USD] last=237.53
+2025-09-21 22:10:54.105 | INFO     | __main__:<module>:110 - Stopped by user.
+2025-09-21 22:10:59.238 | INFO     | __main__:run:77 - [Env] .env loaded from .env (exists=True)
+2025-09-21 22:10:59.239 | INFO     | __main__:run:78 - [Env] API_KEY present: True | API_SECRET present: True
+2025-09-21 22:12:23.675 | INFO     | __main__:run:77 - [Env] .env loaded from .env (exists=True)
+2025-09-21 22:12:23.676 | INFO     | __main__:run:78 - [Env] API_KEY present: True | API_SECRET present: True
+2025-09-21 22:12:24.848 | INFO     | __main__:run:89 - Loaded 368 markets.
+2025-09-21 22:12:24.849 | WARNING  | __main__:run:103 - [BTC/USD] ticker error: krakenfutures does not have market symbol BTC/USD
+2025-09-21 22:12:24.850 | WARNING  | __main__:run:103 - [ETH/USD] ticker error: krakenfutures does not have market symbol ETH/USD
+2025-09-21 22:12:24.851 | WARNING  | __main__:run:103 - [SOL/USD] ticker error: krakenfutures does not have market symbol SOL/USD
+2025-09-21 22:13:24.850 | WARNING  | __main__:run:103 - [BTC/USD] ticker error: krakenfutures does not have market symbol BTC/USD
+2025-09-21 22:13:24.851 | WARNING  | __main__:run:103 - [ETH/USD] ticker error: krakenfutures does not have market symbol ETH/USD
+2025-09-21 22:13:24.852 | WARNING  | __main__:run:103 - [SOL/USD] ticker error: krakenfutures does not have market symbol SOL/USD
+2025-09-21 22:14:24.852 | WARNING  | __main__:run:103 - [BTC/USD] ticker error: krakenfutures does not have market symbol BTC/USD
+2025-09-21 22:14:24.856 | WARNING  | __main__:run:103 - [ETH/USD] ticker error: krakenfutures does not have market symbol ETH/USD
+2025-09-21 22:14:24.857 | WARNING  | __main__:run:103 - [SOL/USD] ticker error: krakenfutures does not have market symbol SOL/USD
+2025-09-21 22:15:24.857 | WARNING  | __main__:run:103 - [BTC/USD] ticker error: krakenfutures does not have market symbol BTC/USD
+2025-09-21 22:15:24.858 | WARNING  | __main__:run:103 - [ETH/USD] ticker error: krakenfutures does not have market symbol ETH/USD
+2025-09-21 22:15:24.859 | WARNING  | __main__:run:103 - [SOL/USD] ticker error: krakenfutures does not have market symbol SOL/USD
+2025-09-21 22:16:06.438 | INFO     | __main__:<module>:110 - Stopped by user.
+2025-09-21 22:16:09.800 | INFO     | __main__:run:147 - [Env] .env loaded from .env (exists=True)
+2025-09-21 22:16:09.801 | INFO     | __main__:run:148 - [Env] API_KEY present: True | API_SECRET present: True
+2025-09-21 22:16:10.717 | INFO     | __main__:run:158 - Loaded 368 markets.
+2025-09-21 22:16:10.886 | INFO     | __main__:run:168 - [BTC/USD:USD] last=115511.0
+2025-09-21 22:16:11.461 | INFO     | __main__:run:168 - [ETH/USD:USD] last=4488.9
+2025-09-21 22:16:12.062 | INFO     | __main__:run:168 - [SOL/USD:USD] last=237.71
+2025-09-21 22:17:12.294 | INFO     | __main__:run:168 - [BTC/USD:USD] last=115540.0
+2025-09-21 22:17:12.841 | INFO     | __main__:run:168 - [ETH/USD:USD] last=4489.9
+2025-09-21 22:17:13.409 | INFO     | __main__:run:168 - [SOL/USD:USD] last=237.82
+2025-09-21 22:18:13.600 | INFO     | __main__:run:168 - [BTC/USD:USD] last=115552.0
+2025-09-21 22:18:14.161 | INFO     | __main__:run:168 - [ETH/USD:USD] last=4489.1
+2025-09-21 22:18:14.845 | INFO     | __main__:run:168 - [SOL/USD:USD] last=237.72
+2025-09-21 22:19:15.015 | INFO     | __main__:run:168 - [BTC/USD:USD] last=115529.0
+2025-09-21 22:19:15.589 | INFO     | __main__:run:168 - [ETH/USD:USD] last=4487.5
+2025-09-21 22:19:16.211 | INFO     | __main__:run:168 - [SOL/USD:USD] last=237.56
+2025-09-21 22:20:16.376 | INFO     | __main__:run:168 - [BTC/USD:USD] last=115545.0
+2025-09-21 22:20:17.042 | INFO     | __main__:run:168 - [ETH/USD:USD] last=4489.2
+2025-09-21 22:20:17.569 | INFO     | __main__:run:168 - [SOL/USD:USD] last=237.7
+2025-09-21 22:20:41.543 | INFO     | __main__:<module>:177 - Stopped by user.

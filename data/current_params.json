@@ -1,0 +1,7 @@
+{
+  "EMA_FAST": 5,
+  "EMA_SLOW": 18,
+  "STOP_ATR_MULT": 1.6,
+  "TAKE_PROFIT_RR": 2.0,
+  "COOLDOWN_BARS": 0
+}
